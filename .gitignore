@@ -1,0 +1,24 @@
+/output/
+/.openai/
+.env*
+node_modules/
+*.tar
+*.zip
+.DS_Store
+Thumbs.db
+
+# Only the bundled demo media belong in the public repository.
+/dist/assets/*
+!/dist/assets/bushes.webp
+!/dist/assets/canopy.webp
+!/dist/assets/door.webp
+!/dist/assets/ocean.webp
+!/dist/assets/path.webp
+!/dist/assets/roses.webp
+!/dist/assets/seaside.webp
+!/dist/assets/cormorant-garamond.woff2
+!/dist/assets/dm-sans.woff2
+!/dist/assets/great-vibes.woff2
+!/dist/assets/poem.woff2
+!/dist/assets/moonlight.mp3
+!/dist/assets/seal.svg
