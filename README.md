@@ -39,6 +39,8 @@ The form keeps an unsent draft in the current browser tab. It confirms delivery 
 
 To preview with the reply API, run `node preview.cjs`. It serves `dist` at `http://127.0.0.1:8000` and reads mail configuration from environment variables. The optional `--root` and `--port` arguments select another local directory or port. Local previews skip the countdown.
 
+When local mail credentials are absent, reply submissions use the deployed Vercel email endpoint. This lets you verify email delivery from localhost while keeping the API key in Vercel.
+
 ## Make an offline copy
 
 Run `node pack-offline.mjs` with Node.js 18 or newer. Open `output/New-Year.html` in a browser. If you add MP4 clips to a local copy, install FFmpeg with WebP support before exporting.

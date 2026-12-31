@@ -49,6 +49,25 @@ async function main() {
         chunks.push(chunk);
       }
       req.body = Buffer.concat(chunks).toString();
+      if (req.method === 'POST' &&
+          (!process.env.RESEND_API_KEY || !process.env.VISIT_ALERT_TO)) {
+        // Exercise the deployed email service without copying secrets locally.
+        try {
+          const upstream = await fetch('https://new-year-ten-chi.vercel.app/api/reply', {
+            method: 'POST',
+            headers: {
+              Origin: req.headers.origin || 'http://127.0.0.1:' + port,
+              'Content-Type': req.headers['content-type'] || 'application/json'
+            },
+            body: req.body,
+            signal: AbortSignal.timeout(16000)
+          });
+          const result = await upstream.json().catch(() => ({ error: 'delivery_failed' }));
+          return res.status(upstream.status).json(result);
+        } catch {
+          return res.status(503).json({ error: 'delivery_failed' });
+        }
+      }
       return reply(req, res);
     }
     if (!['GET','HEAD'].includes(req.method)) return res.status(405).end();
