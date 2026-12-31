@@ -21,7 +21,7 @@ function movie(source){
 for(const name of readdirSync(join(base,'dist/assets'))){
   const type=mime[name.split('.').pop()];
   if(!type)throw Error(name);
-  if(type==='video/mp4'){
+  if(type==='video/mp4'&&!name.startsWith('reel-')){
     frames[name.split('.')[0]]=movie(join(base,'dist/assets',name));
     continue;
   }

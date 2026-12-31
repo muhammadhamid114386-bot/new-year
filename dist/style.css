@@ -182,11 +182,10 @@ body.ending .last-rose{border-color:#4b443a}
 #farewell .letter-panel{background:#080808;border-color:#443c32;box-shadow:none}
 .reel-stage{width:min(100%,410px);padding:8px 0 12px}
 .closing-step{font:.875rem/1.4 Sans,sans-serif;letter-spacing:.18em;color:#b8ada0}
-.reel-stage h2{font-size:clamp(2.6rem,10vw,3.7rem);margin:13px 0 25px;color:var(--cream)}
-.reel-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:min(100%,270px);min-height:clamp(170px,38dvh,335px);margin:auto;border:1px solid #393631;border-radius:18px;background:#080808;color:var(--cream);font:1rem/1.45 Sans,sans-serif}
-.reel-play{display:grid;place-items:center;width:62px;height:62px;border:1px solid #b7a48d;border-radius:50%;font:34px/1 Georgia,serif;padding-left:4px;color:#efd1a9}
-.reel-link small{font-size:.875rem;color:#c6b9ab;border-bottom:1px solid #756b61;padding-bottom:3px}
-.closing-help{font:1rem/1.5 Sans,sans-serif;color:#c6b9ab;margin:20px 0}
+.reel-stage h2{font-size:clamp(2.4rem,9vw,3.5rem);margin:10px 0 18px;color:var(--cream)}
+.reel-frame{width:min(76vw,31dvh,290px);aspect-ratio:9/16;margin:auto;border:1px solid #393631;border-radius:18px;overflow:hidden;background:#080808;box-shadow:0 16px 48px #000}
+#reel-video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.closing-help{font:1rem/1.5 Sans,sans-serif;color:#c6b9ab;margin:16px 0}
 #reel-next{min-width:150px}
 #last-reply .paper{width:min(100%,560px);max-height:100%;padding:clamp(22px,4vw,38px);text-align:left}
 #last-reply-title{font-size:clamp(2.6rem,9vw,3.6rem);margin-bottom:28px;color:var(--cream)}
@@ -203,9 +202,9 @@ body[data-scene=goodbye] header{visibility:hidden;pointer-events:none}
 #goodbye.finished .goodbye-text{opacity:0}
 @keyframes last-words{0%{opacity:0;transform:translateY(8px)}18%,72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
 @media(max-height:540px) and (orientation:landscape){
- .reel-stage{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;max-width:650px}
+ .reel-stage{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 28px;max-width:650px}
  .reel-stage h2{grid-column:1;margin:0}
- .reel-link{grid-column:2;grid-row:1/5;min-height:190px;gap:13px}
+ .reel-frame{grid-column:2;grid-row:1/5;width:min(40vw,44dvh,240px)}
  .closing-help{grid-column:1;font-size:.9375rem;margin:0}
  #reel-next{grid-column:1;min-height:44px}
  .closing-step{grid-column:1}

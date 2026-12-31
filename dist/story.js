@@ -6,7 +6,7 @@ const song=$('#song'), sound=$('#sound'), back=$('#back');
 const chapters=[
   {title:'Woh pehli hansi',place:'Pehli mulaqat',caption:'Uff, woh hansi…',photo:'shy',position:'50% 23%',
    text:'Tum paise dene aayi thi. Chaukri maar ke baithi hui, kabhi hans rahi thi, kabhi sharma rahi thi. Aur main bas tumhein dekh raha tha. Itna pyaar aa raha tha na tum par, Mifra.'},
-  {title:'Tum aur main, hum.',place:'24 April 2025',caption:'Our day',video:'heart',photo:'heart',position:'50% 8%',
+  {title:'Tum aur main, hum.',place:'24 April 2026',caption:'Our day',video:'heart',photo:'heart',position:'50% 8%',
    text:'Iss din hamara safar officially shuru hua tha. Tum mera chaand ban gayi aur main tumhara samandar. Aur haan, Hamid se Hamoo banne ka saara credit bhi aap ko jaata hai, Mohtarma.'},
   {title:'Murree ke pakoray',place:'Hamara safar',caption:'Murree',photo:'murree',position:'50% 59%',
    text:'Woh gaari mein hamari mastiyaan, Murree ka raasta aur saath baith kar pakoray khaana. Usi safar mein pehli dafa tumhare sar par kiss ki thi. Aaj bhi woh pal yaad aata hai toh muskura deta hoon.'},
@@ -31,13 +31,10 @@ const replies=[
   'Ni? Theek hai Don sahiba, behas kaun kare aap se. Meri taraf se toh bohot saara pyaar!'
 ];
 let index=0, current='cover', clip=null, mutedByChoice=false;
-let unlocked=false, swipeStart=null, resumeSong=false, resumeClip=false;
+let unlocked=false, swipeStart=null, resumeSong=false, resumeClip=false, resumeReel=false;
 let letterY=0, returnTo='album';
 let reelIndex=0, endingTransition=false,goodbyeTimer;
-const reelLinks=[
-  'https://www.instagram.com/reel/DfhMPj3CfU2/?fqnt=NzBocXlhcjV6MTYz',
-  'https://www.instagram.com/reel/DhmBdpIqIN9/?fqnt=Y3Z6MjlwOWdoazJl'
-];
+const reels=['reel-first','reel-last'], reelVideo=$('#reel-video');
 const pass=$('#passcode'), entry=$('#entry'), garden=$('#garden'), paper=$('.paper');
 const videoPlay=$('#play');
 const localPreview=['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
@@ -90,6 +87,7 @@ function show(name){
   if(!unlocked&&name!=='cover')return;
   const previous=current;
   if(previous==='album')stopClip();
+  if(previous==='reels')stopReel();
   if(previous==='letter')letterY=paper.scrollTop;
   if(name==='letter'&&previous!=='finale')returnTo=previous;
   const old=$('#'+previous);
@@ -173,16 +171,25 @@ $('#read-final-message').onclick=()=>{
 };
 $('#close-farewell').onclick=()=>show('finale');
 $('#start-reels').onclick=()=>{reelIndex=0;show('reels')};
+function stopReel(){
+  reelVideo.pause();
+  reelVideo.removeAttribute('src');
+  reelVideo.load();
+}
 function renderReel(){
-  $('#reel-link').href=reelLinks[reelIndex];
+  reelVideo.pause();
+  reelVideo.src=asset(reels[reelIndex]+'.mp4');
+  reelVideo.load();
   $('#reel-step').textContent=reelIndex===0?'01 / 02':'02 / 02';
   $('#reel-title').textContent=reelIndex===0?'Tumhare liye.':'Bas yeh bhi…';
-  $('#reel-link').setAttribute('aria-label',reelIndex===0?'Doosre link wali reel Instagram par kholo':'Pehle link wali reel Instagram par kholo');
+  reelVideo.setAttribute('aria-label',reelIndex===0?'Pehli reel':'Aakhri reel');
   $('#reel-next').textContent=reelIndex===0?'Next':'Aage chalo';
+  reelVideo.play().catch(()=>{});
 }
 async function fadeTo(name){
   if(endingTransition)return;
   endingTransition=true;
+  if(current==='reels')reelVideo.pause();
   const previous=current,panel=$('#'+previous);
   const animation=moonGarden.motion.matches?null:panel.animate(
     [{opacity:1},{opacity:0}],{duration:750,easing:'ease',fill:'forwards'});
@@ -326,11 +333,12 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
-    resumeSong=!song.paused;resumeClip=clip&&!clip.paused;
-    song.pause();clip?.pause();
+    resumeSong=!song.paused;resumeClip=clip&&!clip.paused;resumeReel=current==='reels'&&!reelVideo.paused;
+    song.pause();clip?.pause();reelVideo.pause();
   }else{
     if(resumeSong&&!mutedByChoice)music();
     if(resumeClip)clip?.play().catch(updatePlay);
+    if(resumeReel&&current==='reels')reelVideo.play().catch(()=>{});
   }
 });
 $('#close').onclick=()=>$('#gift').close();
