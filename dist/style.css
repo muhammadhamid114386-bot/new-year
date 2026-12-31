@@ -139,6 +139,37 @@ header button{pointer-events:auto}
 }
 @media (min-aspect-ratio:9/10) and (max-aspect-ratio:13/10) {#sky {object-fit:fill}.intro h1{font-size:14vw}}
 @media (min-aspect-ratio:2/1){#sky {object-position:50% 18%}.intro {top:52%}}
+/* The original story stays intact between these two additions. */
+body[data-scene=preface] #sky,body[data-scene=farewell] #sky{filter:blur(7px);transform:scale(1.05)}
+body[data-scene=preface] .tint,body[data-scene=farewell] .tint{background:#030b24ad}
+.preface-card{width:min(100%,590px);padding:clamp(25px,5vw,45px);text-align:left;background:#0d1731ed;border:1px solid #f4ceab66;border-radius:20px;box-shadow:0 28px 100px #05061b99}
+.preface-card h2{font-size:clamp(2.6rem,8vw,3.7rem);color:var(--gold);margin-bottom:18px}
+.preface-card p{font:1.08rem/1.65 Georgia,serif;margin:1.1em 0;color:var(--cream)}
+.preface-card .primary{display:flex;margin:26px auto 0}
+#farewell{padding:calc(var(--top) + 42px) max(14px,3vw) max(var(--foot),4dvh);display:grid;place-items:center;overflow:hidden;grid-template-rows:minmax(0,1fr)}
+body[data-scene=farewell] #sound{width:40px;height:40px}
+.farewell-paper{scrollbar-width:thin}
+.farewell-paper .sign{margin-bottom:30px}
+.reply-form{border-top:1px solid #f4ceab55;padding-top:30px;margin-top:34px}
+.reply-form>label{display:block;font:1.7rem/1.2 Poem,Georgia,serif;color:var(--gold)}
+.paper .reply-help{font:1rem/1.55 Sans,sans-serif;color:#e3d6d5;margin:14px 0 18px}
+.reply-form textarea{display:block;width:100%;resize:vertical;min-height:155px;max-height:50dvh;padding:16px;color:var(--cream);font:1rem/1.55 Sans,sans-serif;background:#050e23b8;border:1px solid #d4b2967a;border-radius:12px;outline-offset:3px}
+.reply-form textarea::placeholder{color:#cab7bc}
+.reply-form textarea:focus-visible{outline:2px solid var(--gold)}
+#reply-count{display:block;text-align:right;font:.875rem/1.4 Sans,sans-serif;color:#e3d6d5;margin:8px 0 18px;font-variant-numeric:tabular-nums}
+.reply-form .primary{display:flex;width:100%;font-size:1rem}
+.reply-form button:disabled{cursor:default;opacity:.7}
+.reply-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.paper #reply-status{min-height:3em;font:1rem/1.5 Sans,sans-serif;margin:16px 0 0;color:var(--gold)}
+.paper #reply-status[data-state=error]{color:#ffd0d6}
+@media(max-height:640px) and (orientation:portrait){
+ #farewell{padding:56px 10px 10px}
+ .preface-card{padding:23px}
+ .preface-card p{font-size:1rem}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #farewell{padding:6px max(70px,9vw)}
+}
 
 
 .intro h1{margin-bottom:.125em}

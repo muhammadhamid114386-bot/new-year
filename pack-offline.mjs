@@ -41,4 +41,5 @@ doc=doc.replace('<script src="story.js"></script>',()=>'<script>'+read('story.js
 doc=doc.replace('</head>',()=>'<!-- '+read('font-licenses.txt').replaceAll('--','–')+' -->\n</head>');
 const dir=join(base,'output');
 mkdirSync(dir,{recursive:true});
+doc=doc.replace('<script src="reply.js"></script>',()=>'<script>'+read('reply.js')+'</script>');
 writeFileSync(join(dir,'New-Year.html'),doc);

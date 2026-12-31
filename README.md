@@ -29,6 +29,16 @@ Refreshing the same tab within 30 minutes does not generate another alert. The s
 
 The configured website origin defaults to `https://new-year-ten-chi.vercel.app`. Set `VISIT_ALERT_ORIGIN` if you move to a different domain.
 
+## Reply messages
+
+The closing message includes an optional reply form. Replies are sent by `api/reply.js` using the same `RESEND_API_KEY`, `VISIT_ALERT_TO` and optional `VISIT_ALERT_FROM` settings as the visit alerts. The recipient is read only from server settings.
+
+Add any additional exact website origins to `REPLY_ALLOWED_ORIGINS`, separated by commas, if you use the form in another hosted preview. Offline exports can submit when internet is available.
+
+The form keeps an unsent draft in the current browser tab. It confirms delivery only after the email provider accepts the message. An unavailable email service keeps the text available for another attempt.
+
+To preview with the reply API, run `node preview.cjs`. It serves `dist` at `http://127.0.0.1:8000` and reads mail configuration from environment variables. The optional `--root` and `--port` arguments select another local directory or port. Local previews skip the countdown.
+
 ## Make an offline copy
 
 Run `node pack-offline.mjs` with Node.js 18 or newer. Open `output/New-Year.html` in a browser. If you add MP4 clips to a local copy, install FFmpeg with WebP support before exporting.

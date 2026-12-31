@@ -195,7 +195,7 @@ const moonGarden = (() => {
   }
   function glow(x,y,r,a){ctx.globalAlpha=clamp(a);ctx.drawImage(halo,x-r,y-r,r*2,r*2)}
   function ambient(t){
-    const simple=scene==='letter'||scene==='album';
+    const simple=scene==='letter'||scene==='album'||scene==='farewell'||scene==='preface';
     const sw=w>h?1:.7;
     for(let i=0;i<(simple?25:stars.length);i++){
       const [u,v,r,p]=stars[i];
@@ -429,7 +429,7 @@ const moonGarden = (() => {
 
   }
   function trail(e,n){
-    if(motion.matches||scene==='letter'||scene==='album')return;
+    if(motion.matches||scene==='letter'||scene==='album'||scene==='farewell'||scene==='preface')return;
     if(scene==='finale'&&n>1)fire(e.clientX,e.clientY,true);
     for(let i=0;i<n;i++)sparks.push({x:e.clientX,y:e.clientY,birth:clock,dx:rand(-85,85),dy:rand(-116,18)});
     if(sparks.length>90)sparks.splice(0,sparks.length-90);

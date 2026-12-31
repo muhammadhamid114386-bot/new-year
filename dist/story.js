@@ -79,7 +79,7 @@ function show(name){
   old.classList.remove('active');old.hidden=true;
   const panel=$('#'+name);
   current=name;document.body.dataset.scene=name;
-  back.hidden=name==='cover'||name==='letter';
+  back.hidden=name==='cover'||name==='letter'||name==='farewell';
   back.textContent=name==='garden'||name==='reveal'?'Start':'Back';
   panel.hidden=false;panel.classList.add('active');
   panel.scrollTop=0;
@@ -126,8 +126,16 @@ entry.onsubmit=e=>{
   $('#gate').hidden=true;entry.classList.remove('locked');
   $('#occasion').textContent='Happy New Year 2027';
   if(!mutedByChoice)music();
-  show('garden');
+  show('preface');
 };
+$('#continue-story').onclick=()=>show('garden');
+$('#farewell-open').onclick=()=>show('farewell');
+$('#close-farewell').onclick=()=>show('finale');
+const farewellPaper=$('.farewell-paper');
+farewellPaper.addEventListener('scroll',()=>{
+  const range=farewellPaper.scrollHeight-farewellPaper.clientHeight;
+  $('#farewell .read-progress i').style.transform='scaleX('+(range>0?farewellPaper.scrollTop/range:1)+')';
+},{passive:true});
 function reveal(){if(current==='garden')show('reveal')}
 $('#skip').onclick=reveal;
 function advanceGarden(delta){
@@ -149,7 +157,7 @@ $('#close-letter').onclick=()=>show(returnTo);
 $('#letter').onclick=e=>{if(e.target===$('#letter'))show(returnTo)};
 back.onclick=()=>{
   if(current==='album'&&index>0){step(-1);return}
-  show(({garden:'cover',reveal:'cover',album:'reveal',letter:returnTo,finale:'letter'})[current]||'cover');
+  show(({garden:'cover',reveal:'cover',album:'reveal',letter:returnTo,finale:'letter',preface:'cover',farewell:'finale'})[current]||'cover');
 };
 $('#replay').onclick=()=>{index=0;letterY=0;show('cover')};
 $('#bloom').onclick=()=>show('finale');
