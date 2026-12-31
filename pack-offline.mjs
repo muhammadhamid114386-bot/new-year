@@ -28,6 +28,7 @@ for(const name of readdirSync(join(base,'dist/assets'))){
   files[name]='data:'+type+';base64,'+read('assets/'+name,'base64');
 }
 let doc=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>');
+doc=doc.replace('<script src="visit.js"></script>','');
 doc=doc.replace(/assets\/([-\w.]+)/g,(_,name)=>{
   if(!files[name])throw Error(name);
   return files[name];

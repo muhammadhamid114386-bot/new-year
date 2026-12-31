@@ -8,6 +8,27 @@ Run `python -m http.server 8000 --bind 127.0.0.1 --directory dist` from the repo
 
 The countdown ends at midnight on 1 January 2027 in Pakistan (UTC+05:00). Enter `2027` when the prompt appears. The timer uses the device clock. The code is a playful reveal and provides no access control.
 
+On localhost and 127.0.0.1 the countdown is skipped, so the code entry is immediately available. The published website and offline export keep the scheduled countdown.
+
+## Email alerts
+
+The production deployment can send an anonymous email when a browser displays the website. Open [Resend API Keys](https://resend.com/api-keys), create a key with permission to send email, then open the Vercel project's Settings → Environment Variables.
+
+Add these variables for Production and redeploy.
+
+| Name | Value |
+| --- | --- |
+| `RESEND_API_KEY` | The key from Resend |
+| `VISIT_ALERT_TO` | Your Resend account email address |
+
+The default sender is `New Year Alerts <onboarding@resend.dev>`. Resend allows that test sender to email only the address associated with your Resend account. To use another recipient, verify a sending domain in Resend and set `VISIT_ALERT_FROM` to a sender on that domain.
+
+Alerts run in `api/visit.js`. Secrets stay in Vercel's environment variables. Until they are configured, the endpoint returns 204 and the website continues to work. Localhost, offline copies and preview deployments do not send alerts.
+
+Refreshing the same tab within 30 minutes does not generate another alert. The server also groups requests from the same network into five-minute windows to reduce duplicates. An alert indicates that a browser loaded the page. It does not identify the visitor. Browser blockers or network failures can prevent an alert.
+
+The configured website origin defaults to `https://new-year-ten-chi.vercel.app`. Set `VISIT_ALERT_ORIGIN` if you move to a different domain.
+
 ## Make an offline copy
 
 Run `node pack-offline.mjs` with Node.js 18 or newer. Open `output/New-Year.html` in a browser. If you add MP4 clips to a local copy, install FFmpeg with WebP support before exporting.

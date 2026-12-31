@@ -23,6 +23,7 @@ let unlocked=false, swipeStart=null, resumeSong=false, resumeClip=false;
 let letterY=0, returnTo='album';
 const pass=$('#passcode'), entry=$('#entry'), garden=$('#garden'), paper=$('.paper');
 const videoPlay=$('#play');
+const localPreview=['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
 const launch=Date.parse($('#countdown time').dateTime);
 const countdown=$('#countdown'),startButton=$('#begin');
 const digits=all('#time-left b');
@@ -30,7 +31,7 @@ let ticker,waiting=false;
 function refreshCountdown(){
   clearTimeout(ticker);
   if(unlocked)return;
-  const ms=launch-Date.now(),locked=ms>0;
+  const ms=launch-Date.now(),locked=!localPreview&&ms>0;
   countdown.hidden=!locked;
   $('#gate').hidden=startButton.hidden=pass.disabled=startButton.disabled=locked;
   if(!locked){
@@ -111,7 +112,7 @@ pass.addEventListener('focus',()=>{if(pass.value.length===4)pass.select()});
 paintCode();
 entry.onsubmit=e=>{
   e.preventDefault();
-  if(Date.now()<launch){refreshCountdown();return}
+  if(!localPreview&&Date.now()<launch){refreshCountdown();return}
   if(!unlocked&&pass.value!=='2027'){
     const incomplete=pass.value.length<4;
     pass.value='';paintCode();
