@@ -415,6 +415,7 @@ const moonGarden = (() => {
     if(document.hidden||now-last<delay-1)return;
     const dt=Math.min(.09,(now-last)/1000);last=now;elapsed+=dt;clock+=dt;
     ctx.clearRect(0,0,w,h);
+    if(['farewell','reels','last-reply','goodbye'].includes(scene))return;
     if(scene==='garden')fly(elapsed,dt);
     if(scene==='cover'&&bursts.length&&!motion.matches)fireworks();
     if(scene==='finale'){

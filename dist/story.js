@@ -10,6 +10,8 @@ const chapters=[
    text:'Gulaab ki pankhuriyan raaste par bikhri hain. Ek pankhuri apni kitaab mein rakh lo, aaj ki raat yaad rahegi.'},
   {title:'Ek chhota sa sawaal',place:'Your choice',caption:'A secret door',photo:'door',position:'50% 48%',answers:true,
    text:'Agar tum is raat ki ek cheez apne saath le ja sako, toh kya chuno ge?'},
+  {title:'Tumhara birthday month',place:'Sirf tumhare liye',caption:'A month for you',photo:'canopy',position:'50% 25%',
+   text:'Tumhare birthday month ko poora special banane ki apni taraf se poori koshish ki thi. Har chhoti si baat mein bas yahi socha ke tum khush ho jao aur tumhein mehsoos ho ke tum mere liye kitni khaas ho.'},
   {title:'Samandar ke paas',place:'By the sea',caption:'Midnight',photo:'seaside',position:'50% 52%',
    text:'Raat ke baarah baj gaye. Lehrein suno aur naye saal ki pehli khwahish dil mein maango. Phir apna khat kholo.'}
 ];
@@ -21,6 +23,11 @@ const replies=[
 let index=0, current='cover', clip=null, mutedByChoice=false;
 let unlocked=false, swipeStart=null, resumeSong=false, resumeClip=false;
 let letterY=0, returnTo='album';
+let reelIndex=0, endingTransition=false,goodbyeTimer;
+const reelLinks=[
+  'https://www.instagram.com/reel/DfhMPj3CfU2/?fqnt=NzBocXlhcjV6MTYz',
+  'https://www.instagram.com/reel/DhmBdpIqIN9/?fqnt=Y3Z6MjlwOWdoazJl'
+];
 const pass=$('#passcode'), entry=$('#entry'), garden=$('#garden'), paper=$('.paper');
 const videoPlay=$('#play');
 const localPreview=['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
@@ -79,7 +86,12 @@ function show(name){
   old.classList.remove('active');old.hidden=true;
   const panel=$('#'+name);
   current=name;document.body.dataset.scene=name;
-  back.hidden=name==='cover'||name==='letter'||name==='farewell';
+  clearTimeout(goodbyeTimer);
+  const ending=['farewell','reels','last-reply','goodbye'].includes(name);
+  document.body.classList.toggle('ending',ending);
+  sound.hidden=ending;
+  if(ending)song.pause();
+  back.hidden=name==='cover'||name==='letter'||name==='farewell'||name==='goodbye';
   back.textContent=name==='garden'||name==='reveal'?'Start':'Back';
   panel.hidden=false;panel.classList.add('active');
   panel.scrollTop=0;
@@ -91,6 +103,12 @@ function show(name){
   if(name==='farewell'){
     $('.farewell-paper').scrollTop=0;
     $('#farewell .read-progress i').style.transform='scaleX(0)';
+  }
+  if(name==='reels')renderReel();
+  if(name==='last-reply')$('#last-reply .paper').scrollTop=0;
+  if(name==='goodbye'){
+    panel.classList.remove('finished');
+    goodbyeTimer=setTimeout(()=>panel.classList.add('finished'),8200);
   }
   panel.classList.toggle('returning',name==='reveal'&&(previous==='letter'||previous==='album'));
   moonGarden.set(name,panel.classList.contains('returning'));
@@ -144,6 +162,30 @@ $('#read-final-message').onclick=()=>{
   show('farewell');
 };
 $('#close-farewell').onclick=()=>show('finale');
+$('#start-reels').onclick=()=>{reelIndex=0;show('reels')};
+function renderReel(){
+  $('#reel-link').href=reelLinks[reelIndex];
+  $('#reel-step').textContent=reelIndex===0?'01 / 02':'02 / 02';
+  $('#reel-title').textContent=reelIndex===0?'Tumhare liye.':'Bas yeh bhi…';
+  $('#reel-link').setAttribute('aria-label',reelIndex===0?'Doosre link wali reel Instagram par kholo':'Pehle link wali reel Instagram par kholo');
+  $('#reel-next').textContent=reelIndex===0?'Next':'Aage chalo';
+}
+async function fadeTo(name){
+  if(endingTransition)return;
+  endingTransition=true;
+  const previous=current,panel=$('#'+previous);
+  const animation=moonGarden.motion.matches?null:panel.animate(
+    [{opacity:1},{opacity:0}],{duration:750,easing:'ease',fill:'forwards'});
+  try{await animation?.finished}catch{}
+  if(current===previous)show(name);
+  animation?.cancel();
+  endingTransition=false;
+}
+$('#reel-next').onclick=()=>{
+  if(reelIndex===0){reelIndex=1;renderReel()}
+  else fadeTo('last-reply');
+};
+$('#say-goodbye').onclick=()=>fadeTo('goodbye');
 const farewellPaper=$('.farewell-paper');
 farewellPaper.addEventListener('scroll',()=>{
   const range=farewellPaper.scrollHeight-farewellPaper.clientHeight;
@@ -169,8 +211,9 @@ paper.addEventListener('scroll',reading,{passive:true});
 $('#close-letter').onclick=()=>show(returnTo);
 $('#letter').onclick=e=>{if(e.target===$('#letter'))show(returnTo)};
 back.onclick=()=>{
+  if(current==='reels'&&reelIndex>0){reelIndex=0;renderReel();return}
   if(current==='album'&&index>0){step(-1);return}
-  show(({garden:'cover',reveal:'cover',album:'reveal',letter:returnTo,finale:'letter',preface:'cover',farewell:'finale'})[current]||'cover');
+  show(({garden:'cover',reveal:'cover',album:'reveal',letter:returnTo,finale:'letter',preface:'cover',farewell:'finale',reels:'farewell','last-reply':'reels'})[current]||'cover');
 };
 $('#replay').onclick=()=>{index=0;letterY=0;show('cover')};
 $('#bloom').onclick=openFinalMessage;
@@ -261,7 +304,7 @@ $('#album').addEventListener('touchend',e=>{
 },{passive:true});
 
 document.addEventListener('keydown',e=>{
-  if($('#gift').open||finalPopup.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if($('#gift').open||finalPopup.open||current==='goodbye'||e.altKey||e.ctrlKey||e.metaKey)return;
   if(current==='album'&&e.key==='ArrowRight')step(1);
   if(current==='album'&&e.key==='ArrowLeft')step(-1);
   if(current!=='cover'&&e.key==='Escape')back.click();

@@ -6,6 +6,7 @@
   const status = document.getElementById('reply-status');
   const button = document.getElementById('send-reply');
   const count = document.getElementById('reply-count');
+  const goodbye = document.getElementById('say-goodbye');
   const draftKey = 'new-year-message-draft';
   const local = ['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
   const endpoint = local ? '/api/reply' : 'https://new-year-ten-chi.vercel.app/api/reply';
@@ -32,6 +33,7 @@
       lastText = text;
     }
     sending = true; button.disabled = true; field.readOnly = true;
+    if(goodbye)goodbye.disabled=true;
     button.textContent = 'Bhej rahe hain…';
     status.textContent = '';
     try {
@@ -54,6 +56,6 @@
         : 'Paighaam send nahi hua. Tumhara text yahin rahega, dobara koshish kar sakti ho.';
       button.textContent = 'Dobara bhejo';
       button.disabled = false;
-    } finally { sending = false; field.readOnly = false; }
+    } finally { sending = false; field.readOnly = false;if(goodbye)goodbye.disabled=false; }
   });
 })();
