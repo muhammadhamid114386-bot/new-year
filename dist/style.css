@@ -253,6 +253,13 @@ body[data-scene=letter] #sound {width:40px;height:40px}
 #replay {text-shadow:0 2px 9px #09051a,0 1px 2px #09051a;background:#06112a88;border-radius:40px}
 #gift {background:#09172c;color:var(--cream);padding:14px;border-radius:18px;border:1px solid #debc985c;width:min(440px,94vw);text-align:center}
 #gift::backdrop{background:#02091ad9;backdrop-filter:blur(9px)}
+#final-message-popup{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:44px clamp(24px,6vw,38px) 32px;background:linear-gradient(145deg,#1a1d3e,#09112b 70%);color:var(--cream);border:1px solid #f4ceab80;border-radius:20px;text-align:center;box-shadow:0 28px 100px #02091a99;animation:unseal .45s var(--ease) both}
+#final-message-popup::backdrop{background:#02091acc;backdrop-filter:blur(10px)}
+.popup-close{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center}
+.popup-dedication{font:.875rem/1.4 Sans,sans-serif;color:var(--gold);letter-spacing:.1em}
+#final-popup-title{font-size:clamp(2.65rem,10vw,3.4rem);color:var(--gold);margin:19px 0}
+#final-popup-copy{font:1.08rem/1.65 Georgia,serif;margin-bottom:26px;text-wrap:pretty}
+#read-final-message{width:100%;font-size:1rem}
 #gift img {max-height:65dvh;max-width:100%;display:block;margin:auto}
 #gift p {margin:12px 0;font-size:.9375rem}
 #gift .primary {padding:.65em 1.4em;min-height:44px}

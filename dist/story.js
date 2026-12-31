@@ -88,6 +88,10 @@ function show(name){
     paper.scrollTop=previous==='finale'?letterY:0;
     reading();
   }
+  if(name==='farewell'){
+    $('.farewell-paper').scrollTop=0;
+    $('#farewell .read-progress i').style.transform='scaleX(0)';
+  }
   panel.classList.toggle('returning',name==='reveal'&&(previous==='letter'||previous==='album'));
   moonGarden.set(name,panel.classList.contains('returning'));
   panel.tabIndex=-1;
@@ -129,7 +133,16 @@ entry.onsubmit=e=>{
   show('preface');
 };
 $('#continue-story').onclick=()=>show('garden');
-$('#farewell-open').onclick=()=>show('farewell');
+const finalPopup=$('#final-message-popup');
+function openFinalMessage(){
+  if(!finalPopup.open)finalPopup.showModal();
+}
+$('#farewell-open').onclick=openFinalMessage;
+$('#close-final-popup').onclick=()=>finalPopup.close();
+$('#read-final-message').onclick=()=>{
+  finalPopup.close();
+  show('farewell');
+};
 $('#close-farewell').onclick=()=>show('finale');
 const farewellPaper=$('.farewell-paper');
 farewellPaper.addEventListener('scroll',()=>{
@@ -160,7 +173,7 @@ back.onclick=()=>{
   show(({garden:'cover',reveal:'cover',album:'reveal',letter:returnTo,finale:'letter',preface:'cover',farewell:'finale'})[current]||'cover');
 };
 $('#replay').onclick=()=>{index=0;letterY=0;show('cover')};
-$('#bloom').onclick=()=>show('finale');
+$('#bloom').onclick=openFinalMessage;
 // Keep the frame outside the portrait. The richest clusters sit below the chin.
 for(let i=0;i<36;i++){
   const bud=document.createElement('b'),a=i/36*Math.PI*2;
@@ -248,7 +261,7 @@ $('#album').addEventListener('touchend',e=>{
 },{passive:true});
 
 document.addEventListener('keydown',e=>{
-  if($('#gift').open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if($('#gift').open||finalPopup.open||e.altKey||e.ctrlKey||e.metaKey)return;
   if(current==='album'&&e.key==='ArrowRight')step(1);
   if(current==='album'&&e.key==='ArrowLeft')step(-1);
   if(current!=='cover'&&e.key==='Escape')back.click();
