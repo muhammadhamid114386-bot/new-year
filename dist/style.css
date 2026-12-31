@@ -418,7 +418,7 @@ figcaption{font-size:min(14.6cqw,2.35rem)}
 .locked:has(#feedback:not(:empty)) .primary{margin-top:38px}
 #frame {aspect-ratio:1/1.08;border-radius:50%;box-shadow:0 0 80px #ef8b804d,0 0 0 1px #ffdfb5,0 0 0 6px #6d41563d,0 0 0 7px #d89a7c8f}
 .matte {position:absolute;inset:0;overflow:hidden;border-radius:50%;background:linear-gradient(#141328,#422f42 27%,#151830 55%);isolation:isolate}
-#portrait-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+#portrait-photo {position:absolute;inset:2.7% auto auto -11%;width:111%;height:auto;border:none;box-shadow:none;border-radius:0;mask-image:linear-gradient(transparent,#000 2.5%)}
 .matte::after {content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 22px 4px #130e27af}
 .reveal-wrap {gap:clamp(25px,5dvh,66px);padding:15px 0}
 .reveal-actions {display:flex;align-items:center;justify-content:center;gap:14px}

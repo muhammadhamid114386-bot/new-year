@@ -12,7 +12,7 @@ const moonGarden = (() => {
   const image = src => { const i = new Image(); i.src=src; return i; };
   const roses = image('assets/roses.webp');
   const plants = image('assets/bushes.webp');
-  const poster = image('assets/seaside.webp');
+  const poster = image('assets/portrait.webp');
   let w,h,ratio,scene='cover',elapsed=0,clock=0,last=0,nextBurst=0,bursts=[],sparks=[];
   let sprites=[],portraitDust=[],target=null,travel=0,completion=0;
   const garden=document.getElementById('garden');
@@ -146,11 +146,17 @@ const moonGarden = (() => {
     if(scene==='reveal')target=frameBounds();
     if(scene==='garden')garden.scrollTop=travel*(garden.scrollHeight-garden.clientHeight);
   }
-  // Centre each sample just as object-fit: cover does in the album.
+  // The source video begins at the forehead. A feathered headroom area lifts
+  // the frame above it without stretching the face or changing the source.
   function drawFace(g,photo,width,height){
-    const scale=Math.max(width/photo.naturalWidth,height/photo.naturalHeight);
-    const sw=photo.naturalWidth*scale,sh=photo.naturalHeight*scale;
-    g.drawImage(photo,(width-sw)/2,(height-sh)/2,sw,sh);
+    const imageWidth=width*1.11, y=.027*height, x=-width*.11;
+    const base=g.createLinearGradient(0,0,0,height);
+    base.addColorStop(0,'#141328');base.addColorStop(.27,'#422f42');base.addColorStop(.55,'#151830');
+    g.fillStyle=base;g.fillRect(0,0,width,height);
+    g.drawImage(photo,x,y,imageWidth,imageWidth*photo.naturalHeight/photo.naturalWidth);
+    const soft=g.createLinearGradient(0,y,0,y+imageWidth*photo.naturalHeight/photo.naturalWidth*.025);
+    soft.addColorStop(0,'#2c2236');soft.addColorStop(1,'#422f4200');
+    g.fillStyle=soft;g.fillRect(0,y-1,width,height-y+1);
   }
   function frameBounds(){
     const r=document.querySelector('.matte').getBoundingClientRect();

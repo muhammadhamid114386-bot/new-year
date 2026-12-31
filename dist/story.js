@@ -4,21 +4,31 @@ const all = selector => Array.from(document.querySelectorAll(selector));
 const asset = key => window.giftFiles?.[key] || 'assets/'+key;
 const song=$('#song'), sound=$('#sound'), back=$('#back');
 const chapters=[
-  {title:'Chaand ki roshni',place:'A moonlit night',caption:'Moonlight',photo:'canopy',position:'50% 50%',
-   text:'Darakhton ke darmiyaan se chaand nazar aa raha hai. Thori dair yahin ruk kar aasman dekhein?'},
-  {title:'Phoolon ka raasta',place:'In the garden',caption:'Rose petals',photo:'path',position:'50% 50%',
-   text:'Gulaab ki pankhuriyan raaste par bikhri hain. Ek pankhuri apni kitaab mein rakh lo, aaj ki raat yaad rahegi.'},
-  {title:'Ek chhota sa sawaal',place:'Your choice',caption:'A secret door',photo:'door',position:'50% 48%',answers:true,
-   text:'Agar tum is raat ki ek cheez apne saath le ja sako, toh kya chuno ge?'},
-  {title:'Tumhara birthday month',place:'Sirf tumhare liye',caption:'A month for you',photo:'canopy',position:'50% 25%',
+  {title:'Woh pehli hansi',place:'Pehli mulaqat',caption:'Uff, woh hansi…',photo:'shy',position:'50% 23%',
+   text:'Tum paise dene aayi thi. Chaukri maar ke baithi hui, kabhi hans rahi thi, kabhi sharma rahi thi. Aur main bas tumhein dekh raha tha. Itna pyaar aa raha tha na tum par, Mifra.'},
+  {title:'Tum aur main, hum.',place:'24 April 2025',caption:'Our day',video:'heart',photo:'heart',position:'50% 8%',
+   text:'Iss din hamara safar officially shuru hua tha. Tum mera chaand ban gayi aur main tumhara samandar. Aur haan, Hamid se Hamoo banne ka saara credit bhi aap ko jaata hai, Mohtarma.'},
+  {title:'Murree ke pakoray',place:'Hamara safar',caption:'Murree',photo:'murree',position:'50% 59%',
+   text:'Woh gaari mein hamari mastiyaan, Murree ka raasta aur saath baith kar pakoray khaana. Usi safar mein pehli dafa tumhare sar par kiss ki thi. Aaj bhi woh pal yaad aata hai toh muskura deta hoon.'},
+  {title:'Hamari pehli jhappi',place:'Bas tum aur main',caption:'Mera sukoon',video:'wink',position:'50% 5%',
+   text:'Woh pehla hug… uski feeling hi alag thi. Main aaj tak usay sahi se lafzon mein nahi bata saka. Bas dil kar raha tha ke thori dair aur aise hi rahoon.'},
+  {title:'Daman-e-Koh',place:'Islamabad',caption:'Phir chalein?',photo:'daman',position:'50% 46%',
+   text:'Yaad hai hum Daman-e-Koh bhi gaye thay? Kya maza aaya tha us din. Mera toh abhi bhi dil karta hai tumhein kahoon, “Billo Rani, chalo phir se chalte hain.”'},
+  {title:'Meri Don sahiba',place:'University ke din',caption:'Meri graduate',photo:'grad',position:'50% 29%',
+   text:'Ek taraf tumhara mujhe phool dena… aur phir woh danda kandhay par rakh ke bilkul Don ki tarah chalna. Uff, Mohtarma! Aap se daroon ya aap pe aur pyaar karoon?'},
+  {title:'Tumhara birthday month',place:'Sirf tumhare liye',caption:'A month for you',photo:'laugh',position:'50% 20%',
    text:'Tumhare birthday month ko poora special banane ki apni taraf se poori koshish ki thi. Har chhoti si baat mein bas yahi socha ke tum khush ho jao aur tumhein mehsoos ho ke tum mere liye kitni khaas ho.'},
-  {title:'Samandar ke paas',place:'By the sea',caption:'Midnight',photo:'seaside',position:'50% 52%',
-   text:'Raat ke baarah baj gaye. Lehrein suno aur naye saal ki pehli khwahish dil mein maango. Phir apna khat kholo.'}
+  {title:'Hamari mastiyaan',place:'Meri favourite jodi',caption:'Hamoo & Mifra',video:'duo',position:'50% 20%',
+   text:'Sach bataoon? Kabhi kabhi main jaan boojh kar tumhein tang karta hoon. Tum larti ho, mujhe daantti ho, aur main soch raha hota hoon ke meri Don kitni cute lag rahi hai.'},
+  {title:'Acha ji, ek sawaal…',place:'Mera laal gulaab',caption:'Meri dilruba',video:'rose',photo:'rose',position:'50% 5%',answers:true,
+   text:'Hamoo se kitna pyaar hai? Chalein ji, aapke teenon favourite jawaab haazir hain.'},
+  {title:'Bas yehi hansi',place:'Meri hoor pari',caption:'My favourite smile',video:'smile',photo:'smile',position:'50% 0',
+   text:'Mifra, tumhein aise hanste dekh kar mera din ban jaata hai. Kuch baatein hain jo main tumhare saamne keh nahi paata. Aaj woh sab tumhare liye likhi hain.'}
 ];
 const replies=[
-  'Phir aaj raat aasman ki ek tasveer le lena.',
-  'Ek gulaab tumhare liye, baaki titliyon ke liye!',
-  'Aankhein band karo aur socho ke tum kinaare par kharay ho.'
+  'Kch ni? Acha ji, phir itna pyaara naam “Hamoo” kis ne rakha hai?',
+  'Pta ni? Chalo, jab pata chale toh sab se pehle mujhe batana, meri Billo Rani.',
+  'Ni? Theek hai Don sahiba, behas kaun kare aap se. Meri taraf se toh bohot saara pyaar!'
 ];
 let index=0, current='cover', clip=null, mutedByChoice=false;
 let unlocked=false, swipeStart=null, resumeSong=false, resumeClip=false;
@@ -324,7 +334,7 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 $('#close').onclick=()=>$('#gift').close();
-const portraits=['canopy','door','ocean','seaside','path'];
+const portraits=['smile','laugh','glance','flowers','grad','rose'];
 const chosen=portraits.map((file,i)=>{
   const btn=document.createElement('button'),im=new Image();
   im.src=asset(file+'.webp');im.alt='Photo '+(i+1);
@@ -346,7 +356,9 @@ async function makeCard(i){
     canvas.width=1080;canvas.height=1920;
     g.drawImage(poster,0,0,1080,1920);
     g.save();g.beginPath();g.arc(540,758,250,0,Math.PI*2);g.clip();
-    g.translate(290,508);moonGarden.drawFace(g,photo,500,500);
+    const edge=photo.naturalWidth;
+    if(i===0){g.translate(290,508);moonGarden.drawFace(g,photo,500,500)}
+    else g.drawImage(photo,0,(photo.naturalHeight-edge)*[0,.28,.21,.38,.29,0][i],edge,edge,290,508,500,500);
     g.restore();
     const fog=g.createLinearGradient(0,1000,0,1620);
     fog.addColorStop(0,'#05132d00');fog.addColorStop(.43,'#061535b8');fog.addColorStop(.71,'#061535b8');fog.addColorStop(1,'#04143300');
@@ -358,15 +370,15 @@ async function makeCard(i){
       g.drawImage(roses,kind%2*tile,Math.floor(kind/2)*tile,tile,tile,540+253*Math.cos(a)-d/2,758+253*Math.sin(a)-d/2,d,d);
     }
     g.textAlign='center';g.shadowColor='#081333';g.shadowBlur=16;g.shadowOffsetY=5;
-    g.fillStyle='#fff7ed';g.font='126px Love';g.fillText('For You',540,1175,940);
+    g.fillStyle='#fff7ed';g.font='126px Love';g.fillText('Mera chaand, Mifra',540,1175,940);
     g.font='54px Poem';g.fillText('Happy New Year 2027',540,1280);
-    g.font='70px Love';g.fillText('With love',540,1420);
+    g.font='70px Love';g.fillText('Tumhara Hamoo',540,1420);
     const url=canvas.toDataURL('image/jpeg',.94);
     $('#postcard').src=$('#download').href=url;
-    $('#download').download='New-Year-2027.jpg';
+    $('#download').download='Mifra-2027.jpg';
     if(!$('#gift').open)$('#gift').showModal();
   }catch{
     $('#postcard').src=$('#download').href=chosen[i].src;
-    $('#download').download='New-Year.webp';if(!$('#gift').open)$('#gift').showModal();
+    $('#download').download='Mifra.webp';if(!$('#gift').open)$('#gift').showModal();
   }finally{btn.disabled=false}
 };

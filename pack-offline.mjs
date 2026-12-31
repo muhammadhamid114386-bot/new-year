@@ -33,7 +33,7 @@ doc=doc.replace(/assets\/([-\w.]+)/g,(_,name)=>{
   if(!files[name])throw Error(name);
   return files[name];
 });
-const extra=['canopy','door','ocean','seaside','path'].map(k=>k+'.webp');
+const extra=['shy','grad','glance','flowers','laugh','rose','smile','heart','murree','daman','canopy'].map(k=>k+'.webp');
 for(const name of Object.keys(files))if(!extra.includes(name)&&!name.endsWith('.mp4'))delete files[name];
 const bootstrap='<script>window.giftFiles='+JSON.stringify(files)+';window.movieFrames='+JSON.stringify(frames)+';'+readFileSync(join(base,'offline-player.js'),'utf8')+'</script>';
 doc=doc.replace('<script src="effects.js"></script>',()=>bootstrap+'<script>'+read('effects.js').replace(/assets\/([-\w.]+)/g,(_,name)=>'data:image/webp;base64,'+read('assets/'+name,'base64'))+'</script>');

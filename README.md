@@ -1,6 +1,6 @@
 # New Year Garden
 
-A mobile New Year card built with HTML, CSS and JavaScript. Walk through a moonlit garden, open the door, browse the sample album and save a postcard.
+A mobile New Year card built with HTML, CSS and JavaScript. Walk through a moonlit garden, open the door, reveal Mifra's portrait, browse the original memories and save a postcard.
 
 ## Try it locally
 
@@ -48,8 +48,8 @@ Run `node pack-offline.mjs` with Node.js 18 or newer. Open `output/New-Year.html
 ## Customize a copy
 
 - Edit the dedication, countdown date and letter in `dist/index.html`.
-- Update the sample chapters, replies, passcode and postcard text in `dist/story.js`.
+- Update the chapters, replies, passcode and postcard text in `dist/story.js`.
 - Keep the offline asset list in `pack-offline.mjs` in sync with any new album images.
 - See `dist/font-licenses.txt` for the bundled font licenses.
 
-Keep personal content in a separate private copy. The public demo uses landscape illustrations and generic messages.
+The published version includes the original supplied photos and video clips. Media in this repository and on the Vercel site are publicly accessible.
