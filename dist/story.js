@@ -17,7 +17,7 @@ const chapters=[
   {title:'Meri Don sahiba',place:'University ke din',caption:'Meri graduate',photo:'grad',position:'50% 29%',
    text:'Ek taraf tumhara mujhe phool dena… aur phir woh danda kandhay par rakh ke bilkul Don ki tarah chalna. Uff, Mohtarma! Aap se daroon ya aap pe aur pyaar karoon?'},
   {title:'Tumhara birthday month',place:'Sirf tumhare liye',caption:'A month for you',photo:'laugh',position:'50% 20%',
-   text:'Tumhare birthday month ko poora special banane ki apni taraf se poori koshish ki thi. Har chhoti si baat mein bas yahi socha ke tum khush ho jao aur tumhein mehsoos ho ke tum mere liye kitni khaas ho.'},
+   text:'Tumhare birthday month ko poora special banane ki apni taraf se poori koshish ki thi. Tumhare birthday wale din tumhara sadqah bhi diya tha. Dil mein yeh bhi tha ke agar us waqt hamara woh contract na hota, toh uske paise bhi tumhare sadqay mein de deta. Har namaz ke baad tumhare liye khaas dua karta tha. Har chhoti si baat mein bas yahi socha ke tum khush raho aur tumhein mehsoos ho ke tum mere liye kitni khaas ho.'},
   {title:'Hamari mastiyaan',place:'Meri favourite jodi',caption:'Hamoo & Mifra',video:'duo',position:'50% 20%',
    text:'Sach bataoon? Kabhi kabhi main jaan boojh kar tumhein tang karta hoon. Tum larti ho, mujhe daantti ho, aur main soch raha hota hoon ke meri Don kitni cute lag rahi hai.'},
   {title:'Acha ji, ek sawaal…',place:'Mera laal gulaab',caption:'Meri dilruba',video:'rose',photo:'rose',position:'50% 5%',answers:true,
